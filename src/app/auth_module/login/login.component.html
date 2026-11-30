@@ -1,0 +1,79 @@
+<div class="main">
+  <div class="container b-container p-3" id="b-container">
+    <form class="form" id="b-form" [formGroup]="loginForm">
+      <div class="row mb-3">
+        <div class="col-sm-12">
+          <img src="assets/logoz.png" class="ms-lg-5" width="350px" height="80px">
+<!--          <h2 class="form_title title text-center">Login to Continue</h2>-->
+        </div>
+      </div>
+      <hr />
+      <div class="row mb-3">
+        <div class="col-sm-12">
+          <div class="form-group">
+            <button (click)="onLogOut()"></button>
+            <label>E-mail Address</label>
+            <input
+              class="form__input form-control"
+              type="email"
+              placeholder="E-mail Address"
+              [ngClass]="{ 'is-invalid': submitted && form['email'].errors }" placeholder="E-mail Address" formControlName="email" name="email"
+              required
+            />
+
+            <span *ngIf="submitted || form['email'].touched || form['email'].dirty && form['email'].invalid" class="info-msg text-danger">
+                <small *ngIf="form['email'].errors && form['email'].errors?.['required']">Email is required.</small>
+                <small *ngIf="form['email'].errors && form['email'].errors?.['pattern']">Please enter a valid email.</small>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-sm-12">
+          <div class="form-group">
+            <label>Password</label>
+            <input
+              class="form__input form-control"
+              [type]="showPassword ? 'text' : 'password'"
+              [ngClass]="{ 'is-invalid': submitted && form['password'].errors }"  placeholder="Password" formControlName="password"
+            />
+            <span (click)="onPasswordToggle()" toggle="#password" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'" class="fa fa-fw field-icon password-toggler"></span>
+            <span *ngIf="submitted || form['password'].touched || form['password'].dirty && form['password'].invalid" class="info-msg text-danger">
+                <small *ngIf="form['password'].errors && form['password'].errors?.['required']">Password is required.</small>
+                <small *ngIf="form['password'].errors && form['password'].errors?.['minlength']">Should have at least 6 characters.</small>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="row" *ngIf="errorMessage">
+        <div class="col-sm-12">
+          <div class="form-group">
+            <span class="info-msg text-danger">
+              {{errorMessage}}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-4 row mt-3">
+        <div class="col-sm-12 text-center">
+          Forgot your password ? <a href="javascript:void(0);" (click)="onPasswordReset()" class="text-muted"><i class="fa fa-lock"></i> Reset Here</a>
+        </div>
+      </div>
+
+      <div class="row mt-3">
+        <div class="col-sm-12">
+          <button (click)="onUserLogin(loginForm.value)" class="btn btn-outline-primary w-100">
+            {{ btnStatus }}
+          </button>
+        </div>
+      </div>
+
+      <div class="mb-4 row mt-4">
+        <div class="col-sm-12 text-center">
+          Don't Have an Account ? <a href="javascript:void(0);" (click)="onCreateAccount()" class="text-muted"><i class="fa fa-user-circle"></i> Create Here</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

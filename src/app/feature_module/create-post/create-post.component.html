@@ -1,0 +1,134 @@
+<div class="row mt-3">
+  <div class="col-md-12">
+    <div class="page-title-box d-flex align-items-center">
+      <i class="fa fa-arrow-left cursor-pointer" (click)="onNavigateBack()"></i>
+      <h4 class="mb-0 ms-3">
+        Share your thought with other people
+      </h4>
+    </div>
+  </div>
+</div>
+<hr />
+
+
+<div class="main row mx-3">
+  <div class="col" [class]="postRequestModel.images?.length ? 'col-6' : 'col-12'">
+    <div class="card border-primary">
+      <form class="card-body" [formGroup]="postForm">
+        <div class="row mb-3">
+          <div class="col-md-12">
+            <div class="form-group">
+              <label for="postName">Topic</label>
+              <input
+                type="text"
+                class="form-control"
+                id="postName"
+                name="postName"
+                placeholder="Enter Topic"
+                formControlName="postName"
+                required
+              />
+
+              <span *ngIf="submitted || form['postName'].touched || form['postName'].dirty && form['postName'].invalid" class="info-msg text-danger">
+                <small *ngIf="form['postName'].errors && form['postName'].errors?.['required']">This is the required field.</small>
+                <small *ngIf="form['postName'].errors && form['postName'].errors?.['minlength']">Should have min 4 characters.</small>
+                <small *ngIf="form['postName'].errors && form['postName'].errors?.['maxlength']">Should contains max 20 characters.</small>
+              </span>
+
+            </div>
+          </div>
+        </div>
+        <div class="row mb-3">
+          <div class="col-md-12">
+            <div class="form-group">
+              <label for="description">Description </label>
+              <textarea
+                type="text"
+                rows="5"
+                class="form-control"
+                id="description"
+                name="description"
+                required
+                formControlName="description"
+                placeholder="What's on your mind ?">
+              </textarea>
+
+              <span *ngIf="submitted || form['description']?.touched || form['description'].dirty && form['description'].invalid" class="info-msg text-danger">
+                <small *ngIf="form['description'].errors && form['description'].errors?.['required']">This is the required field.</small>
+                <small *ngIf="form['description'].errors && form['description'].errors?.['minlength']">Should have min 4 characters.</small>
+                <small *ngIf="form['description'].errors && form['description'].errors?.['maxlength']">Should contains max 1500 characters.</small>
+              </span>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-12">
+            <div class="form-group">
+              <label for="subGroup">Group </label>
+              <select class="form-control" formControlName="subGroup" id="subGroup" >
+                <option value="" selected disabled>Select Topic</option>
+                <option *ngFor="let subGroup of subGroup" value="{{subGroup.id}}">{{subGroup.name}}</option>
+              </select>
+
+
+              <span *ngIf="submitted || form['subGroup']?.touched || form['subGroup'].dirty && form['subGroup'].invalid" class="info-msg text-danger">
+                <small *ngIf="form['subGroup'].errors && form['subGroup'].errors?.['required']">This is the required field.</small>
+                <small *ngIf="form['subGroup'].errors && form['subGroup'].errors?.['minlength']">Should have min 4 characters.</small>
+                <small *ngIf="form['subGroup'].errors && form['subGroup'].errors?.['maxlength']">Should contains max 1500 characters.</small>
+              </span>
+
+            </div>
+          </div>
+        </div>
+
+  <app-file-upload (image)="getImages($event)"></app-file-upload>
+
+<!--        <div class="row mb-3">-->
+<!--          <div class="col-md-12">-->
+<!--            <div class="form-group">-->
+<!--              <label> Upload Image </label>-->
+
+<!--              <input-->
+<!--                type="file"-->
+<!--                name="image"-->
+<!--                id="imagepicker"-->
+<!--                accept="image/*"-->
+<!--                [multiple]="false"-->
+<!--                (change)="uploadFile($event)"-->
+<!--                class="form-control"-->
+<!--              />-->
+<!--              <div class="text-info text-center" [hidden]="!uploadPercent || uploadPercent == 100">-->
+<!--                uploading {{ uploadPercent | number: "1.0-0" }} % of 100% <br />-->
+<!--                Please wait a little...-->
+<!--              </div>-->
+<!--              <div class="text-success text-uppercase text-center" *ngIf="uploadPercent == 100">-->
+<!--                Upload finished-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+
+        <div class="row">
+          <div class="col-md-12">
+<!--            [disabled]="!postRequestModel.postImages?.length"-->
+            <div class="form-group text-center">
+              <button type="submit" (click)="onNavigateBack()" class="btn btn-primary me-2" >
+                Cancel
+              </button>
+<!--              [disabled]="!postRequestModel.postImages?.length"-->
+              <button class="btn btn-primary ms-2" (click)="onSubmit()">
+                Create Post
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+<!--  <div class="col col-md-6" *ngIf="postRequestModel.postImages?.length">-->
+<!--    <h3 class="text-success text-center text-uppercase">Uploaded Image</h3>-->
+<!--    <img *ngFor="let img of postRequestModel.postImages" [src]="img" alt="Uploaded Image" class="img-fluid w-100" />-->
+<!--  </div>-->
+</div>
