@@ -1,10 +1,9 @@
-<div class="main">
+<!-- <div class="main">
   <div class="container b-container p-3" id="b-container">
     <form class="form" id="b-form" [formGroup]="loginForm">
       <div class="row mb-3">
         <div class="col-sm-12">
           <img src="assets/logoz.png" class="ms-lg-5" width="350px" height="80px">
-<!--          <h2 class="form_title title text-center">Login to Continue</h2>-->
         </div>
       </div>
       <hr />
@@ -76,4 +75,150 @@
       </div>
     </form>
   </div>
+</div> -->
+
+
+
+
+
+
+
+
+
+<div class="auth-form">
+
+  <div class="auth-form-header">
+    <div class="auth-form-icon">
+      <i class="fa fa-user-circle-o"></i>
+    </div>
+
+    <h2>Welcome Back!</h2>
+    <p>Login to continue to your StudySync account.</p>
+  </div>
+
+  <form
+    [formGroup]="loginForm"
+    (ngSubmit)="onSubmit()"
+    novalidate>
+
+    <!-- Email -->
+    <div class="auth-field">
+      <label for="loginEmail">
+        E-mail Address <span class="auth-required">*</span>
+      </label>
+
+      <div class="auth-input-wrapper">
+        <i class="fa fa-envelope auth-input-icon"></i>
+
+        <input
+          id="loginEmail"
+          type="email"
+          class="auth-input"
+          placeholder="Enter your email address"
+          formControlName="email"
+          autocomplete="username"
+          [ngClass]="{
+            'is-invalid': (submitted || form['email'].touched) && form['email'].invalid
+          }"
+        />
+      </div>
+
+      <div class="auth-validation">
+        <small *ngIf="(submitted || form['email'].touched) && form['email'].errors?.['required']">
+          Email is required.
+        </small>
+
+        <small *ngIf="(submitted || form['email'].touched) && (form['email'].errors?.['pattern'] || form['email'].errors?.['email'])">
+          Please enter a valid email address.
+        </small>
+      </div>
+    </div>
+
+    <!-- Password -->
+    <div class="auth-field">
+      <label for="loginPassword">
+        Password <span class="auth-required">*</span>
+      </label>
+
+      <div class="auth-input-wrapper">
+        <i class="fa fa-lock auth-input-icon"></i>
+
+        <input
+          id="loginPassword"
+          [type]="showPassword ? 'text' : 'password'"
+          class="auth-input"
+          placeholder="Enter your password"
+          formControlName="password"
+          autocomplete="current-password"
+          [ngClass]="{
+            'is-invalid': (submitted || form['password'].touched) && form['password'].invalid
+          }"
+        />
+
+        <button
+          type="button"
+          class="auth-password-toggle"
+          (click)="onPasswordToggle()"
+          [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+          <i
+            class="fa"
+            [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'">
+          </i>
+        </button>
+      </div>
+
+      <div class="auth-validation">
+        <small *ngIf="(submitted || form['password'].touched) && form['password'].errors?.['required']">
+          Password is required.
+        </small>
+
+        <small *ngIf="(submitted || form['password'].touched) && form['password'].errors?.['minlength']">
+          Password must have at least 6 characters.
+        </small>
+      </div>
+    </div>
+
+    <!-- Server Error -->
+    <div class="auth-error-message" *ngIf="errorMessage">
+      <i class="fa fa-exclamation-circle"></i>
+      <span>{{ errorMessage }}</span>
+    </div>
+
+    <!-- Forgot Password -->
+    <div class="d-flex justify-content-end mb-4">
+      <a
+        href="javascript:void(0)"
+        class="auth-form-link"
+        (click)="onPasswordReset()">
+        Forgot Password?
+      </a>
+    </div>
+
+    <!-- Submit -->
+    <button
+      type="submit"
+      class="auth-submit-btn"
+      [disabled]="isLoading || loginForm.pending">
+
+      <span>{{ btnStatus }}</span>
+      <i class="fa fa-arrow-right"></i>
+    </button>
+
+    <!-- Signup -->
+    <div class="auth-link-section">
+      <span>Don't have an account?</span>
+
+      <a
+        href="javascript:void(0)"
+        class="auth-form-link"
+        (click)="onCreateAccount()">
+        Create Account
+      </a>
+    </div>
+
+  </form>
+
 </div>
+
+
+

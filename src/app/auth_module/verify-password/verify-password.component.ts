@@ -21,6 +21,12 @@ export class VerifyPasswordComponent {
 
   showPassword: boolean = false;
 
+  showCurrentPassword = false;
+showNewPassword = false;
+showConfirmPassword = false;
+
+isSubmitting: boolean = false;
+
   constructor(
     private authService: AuthService,
     private formBuilder: UntypedFormBuilder,
@@ -114,4 +120,14 @@ export class VerifyPasswordComponent {
     this.router.navigate(['/auth/signup']);
   }
 
+  onSubmit(): void {
+  this.submitted = true;
+
+  if (this.passwordForm.invalid || this.isSubmitting) {
+    this.passwordForm.markAllAsTouched();
+    return;
+  }
+
+  this.onResetPassword(this.passwordForm.value);
+}
 }

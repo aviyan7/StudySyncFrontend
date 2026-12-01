@@ -19,6 +19,7 @@ export class VerifyMailComponent implements OnInit {
 
   submitted: boolean = false;
   expiryNumber: number = 120;
+  isSubmitting: boolean = false;
 
   constructor(
     private authService: AuthService,
@@ -86,4 +87,14 @@ export class VerifyMailComponent implements OnInit {
     }
   }
 
+  onSubmit(): void {
+  this.submitted = true;
+
+  if (this.otpPasswordForm.invalid || this.isSubmitting) {
+    this.otpPasswordForm.markAllAsTouched();
+    return;
+  }
+
+  this.onClickSentLink(this.otpPasswordForm.value);
+}
 }

@@ -1,4 +1,4 @@
-<div class="account-pages pt-5 vh-100 d-flex align-items-center">
+<!-- <div class="account-pages pt-5 vh-100 d-flex align-items-center">
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-md-8 col-lg-6 col-xl-5">
@@ -7,15 +7,98 @@
             <router-outlet></router-outlet>
           </div>
         </div>
-        <!-- end card -->
+
         <div class="mt-5 text-center">
           <p class="font-size-14">© {{currentYear}} StudySync, All Right Reserved.
           </p>
         </div>
 
       </div>
-      <!-- end col -->
     </div>
-    <!-- end row -->
   </div>
+</div> -->
+
+
+
+<div class="auth-page">
+
+  <!-- Background Decorations -->
+  <div class="auth-background-shape auth-shape-one"></div>
+  <div class="auth-background-shape auth-shape-two"></div>
+
+  <div class="auth-container">
+
+    <!-- Branding Panel -->
+    <aside class="auth-brand-panel">
+
+      <div class="auth-brand-content">
+
+        <div class="auth-logo-wrapper">
+          <img
+            src="assets/logoz.png"
+            alt="StudySync Logo"
+            class="auth-logo"
+          />
+        </div>
+
+        <div class="auth-brand-message">
+
+          <span class="auth-brand-tagline">
+            WELCOME TO STUDYSYNC
+          </span>
+
+          <h1>
+            Connect.<br />
+            Collaborate.<br />
+            Grow Together.
+          </h1>
+
+          <p>
+            Discover communities, share ideas, connect with
+            people, and grow together through meaningful
+            conversations.
+          </p>
+
+        </div>
+
+        <div class="auth-brand-footer">
+          <i class="fa fa-users"></i>
+          <span>Your community starts here.</span>
+        </div>
+
+      </div>
+
+    </aside>
+
+    <!-- Authentication Content -->
+    <main class="auth-content-panel">
+
+      <div class="auth-content-wrapper">
+
+        <!-- Mobile Logo -->
+        <div class="auth-mobile-logo">
+          <img
+            src="assets/logoz.png"
+            alt="StudySync Logo"
+          />
+        </div>
+
+        <!-- Child Components -->
+        <div class="auth-card">
+          <router-outlet></router-outlet>
+        </div>
+
+        <!-- Copyright -->
+        <div class="auth-footer">
+          <p>
+            © {{ currentYear }} StudySync. All Rights Reserved.
+          </p>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
 </div>

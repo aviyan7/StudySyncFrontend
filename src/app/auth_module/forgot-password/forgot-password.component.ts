@@ -18,6 +18,8 @@ export class ForgotPasswordComponent implements OnInit {
 
   submitted: boolean = false;
 
+  isSubmitting: boolean = false;
+
   constructor(
     private authService: AuthService,
     private formBuilder: UntypedFormBuilder,
@@ -74,4 +76,16 @@ export class ForgotPasswordComponent implements OnInit {
   onClickToLogin() {
     this.router.navigate(['/auth/login'])
   }
+
+
+  onSubmit(): void {
+  this.submitted = true;
+
+  if (this.forgotPasswordForm.invalid || this.isSubmitting) {
+    this.forgotPasswordForm.markAllAsTouched();
+    return;
+  }
+
+  this.onClickSentLink(this.forgotPasswordForm.value);
+}
 }

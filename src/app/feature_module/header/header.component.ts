@@ -11,6 +11,7 @@ import {Router} from '@angular/router';
 export class HeaderComponent implements OnInit {
 
   userDetails: any;
+  isSidebarOpen = false;
 
   constructor(
     private authService: AuthService,
@@ -20,6 +21,22 @@ export class HeaderComponent implements OnInit {
 
   ngOnInit(): void {
     this.getUserDetails();
+  }
+
+
+  /**
+   * Toggle mobile sidebar.
+   */
+  toggleSidebar(): void {
+    this.isSidebarOpen = !this.isSidebarOpen;
+  }
+
+
+   /**
+   * Close sidebar.
+   */
+  closeSidebar(): void {
+    this.isSidebarOpen = false;
   }
 
   getUserDetails() {

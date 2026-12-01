@@ -1,4 +1,4 @@
-<div class="col-md-12 col-xl-8 middle-wrapper">
+<!-- <div class="col-md-12 col-xl-8 middle-wrapper">
   <div class="row">
     <div class="col-md-12 grid-margin" *ngFor="let post of allUserPosts; let i = index;">
       <div class="card rounded">
@@ -38,17 +38,196 @@
           <p>Posted at: {{data?.createdDate | date}} <br> Posted By:{{data?.userName | titlecase}}</p>
           </div>
         </ng-container>
-        <!--              <div class="card-footer">-->
-        <!--                <div class="d-flex post-actions">-->
-        <!--                        <span><i class="fa fa-thumbs-up" (click)="onLikeBtnClick(post)"></i>Upvote</span>-->
-        <!--                        <span ><i class="fa fa-thumbs-down" (click)="onLikeBtnClick(post)"></i>Downvote</span>-->
-        <!--                        <button class="comment-button" (click)="onWriteCommentBtnClick(post)"><i class="fa fa-comment"></i> Write Comment</button>-->
-        <!--                </div>-->
-        <!--              </div>-->
-      </div>
 
+      </div>
   </div>
 </div>
+</div> -->
 
+
+
+
+<div class="middle-wrapper">
+
+  <div class="post-feed">
+
+    <!-- POST CARD -->
+    <div class="post-card"
+         *ngFor="let post of allUserPosts; let i = index">
+
+      <!-- POST HEADER -->
+      <div class="post-header">
+
+        <div class="user-info">
+
+          <img
+            class="user-avatar"
+            src="https://therichpost.com/wp-content/uploads/2021/03/avatar6.png"
+            alt="User avatar">
+
+          <div class="user-details">
+            <p class="user-name">
+              {{ post?.userName | titlecase }}
+            </p>
+
+            <p class="post-date">
+              {{ post?.createdDate | date:'mediumDate' }}
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- POST BODY -->
+      <div class="post-body">
+
+        <h4 class="post-title">
+          {{ post?.postName }}
+        </h4>
+
+        <p class="post-description">
+          {{ post?.description }}
+        </p>
+
+        <!-- POST IMAGE -->
+        <div class="post-image-wrapper" *ngIf="post?.images">
+
+          <img
+            class="post-image"
+            [src]="'assets/' + post?.images"
+            alt="Post image"
+            loading="lazy">
+
+        </div>
+
+      </div>
+
+      <!-- POST ACTIONS -->
+      <div class="post-footer">
+
+        <div class="post-actions">
+
+          <!-- UPVOTE -->
+          <button
+            type="button"
+            class="post-action upvote-action"
+            (click)="onVoteBtnClick()">
+
+            <i class="fa fa-thumbs-up"></i>
+
+            <span>{{ post?.upVotes?.length || 0 }}</span>
+
+            <span>Upvote</span>
+
+          </button>
+
+          <!-- DOWNVOTE -->
+          <button
+            type="button"
+            class="post-action downvote-action"
+            (click)="onVoteBtnClick()">
+
+            <i class="fa fa-thumbs-down"></i>
+
+            <span>{{ post?.downVotes?.length || 0 }}</span>
+
+            <span>Downvote</span>
+
+          </button>
+
+          <!-- COMMENTS -->
+          <button
+            type="button"
+            class="post-action comment-action"
+            (click)="onWriteComment(post)">
+
+            <i class="fa fa-comment"></i>
+
+            <span>Comments</span>
+
+            <span class="comment-count">
+              {{ post?.comment?.length || 0 }}
+            </span>
+
+          </button>
+
+        </div>
+
+        <!-- SEE ALL COMMENTS -->
+        <button
+          *ngIf="post?.comment?.length > 4"
+          type="button"
+          class="comment-toggle"
+          (click)="showAllComment(showAllComments)">
+
+          {{ showAllComments ? 'See Less' : 'See All Comments' }}
+
+          <i
+            class="fa"
+            [ngClass]="showAllComments ? 'fa-chevron-up' : 'fa-chevron-down'">
+          </i>
+
+        </button>
+
+      </div>
+
+      <!-- COMMENTS SECTION -->
+      <div
+        class="comments-section"
+        *ngIf="post?.comment?.length">
+
+        <div
+          class="comment-item"
+          *ngFor="let data of post?.comment; let j = index"
+          [hidden]="!showAllComments && j >= 4">
+
+          <div class="comment-avatar">
+            <i class="fa fa-user"></i>
+          </div>
+
+          <div class="comment-content">
+
+            <div class="comment-header">
+
+              <span class="comment-user">
+                {{ data?.userName | titlecase }}
+              </span>
+
+              <span class="comment-date">
+                {{ data?.createdDate | date:'mediumDate' }}
+              </span>
+
+            </div>
+
+            <p class="comment-text">
+              {{ data?.text }}
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-posts" *ngIf="!allUserPosts?.length">
+
+      <div class="empty-icon">
+        <i class="fa fa-comments-o"></i>
+      </div>
+
+      <h4>No Posts Available</h4>
+
+      <p>
+        There are no posts to display at the moment.
+        Check back later!
+      </p>
+
+    </div>
+
+  </div>
 
 </div>

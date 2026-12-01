@@ -22,6 +22,10 @@ export class SignUpComponent implements OnInit {
 
   showPassword: boolean = false;
 
+  isLoading: boolean = false;
+
+  isSubmitting: boolean = false;
+
   constructor(
     private authService: AuthService,
     private formBuilder: UntypedFormBuilder,
@@ -94,5 +98,17 @@ export class SignUpComponent implements OnInit {
   onClickToLogin() {
     this.router.navigate(['/auth/login'])
   }
+
+
+  onSubmit(): void {
+  this.submitted = true;
+
+  if (this.signUpForm.invalid || this.isSubmitting) {
+    this.signUpForm.markAllAsTouched();
+    return;
+  }
+
+  this.onUserLogin(this.signUpForm.value);
+}
 
 }

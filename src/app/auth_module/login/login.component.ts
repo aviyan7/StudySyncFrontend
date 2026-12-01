@@ -24,6 +24,12 @@ export class LoginComponent implements OnInit {
 
   showPassword: boolean = false;
 
+  currentYear = new Date().getFullYear();
+
+  isLoading: boolean = false;
+
+  isSubmitting: boolean = false;
+
   constructor(
     private authService: AuthService,
     private formBuilder: UntypedFormBuilder,
@@ -48,6 +54,17 @@ export class LoginComponent implements OnInit {
       ]
     });
   }
+
+  onSubmit(): void {
+  this.submitted = true;
+
+  if (this.loginForm.invalid || this.isSubmitting) {
+    this.loginForm.markAllAsTouched();
+    return;
+  }
+
+  this.onUserLogin(this.loginForm.value);
+}
 
   get form(): { [key: string]: AbstractControl } {
     return this.loginForm.controls;

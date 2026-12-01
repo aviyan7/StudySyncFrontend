@@ -1,4 +1,4 @@
-<div class="main">
+<!-- <div class="main">
   <div class="container b-container p-3" id="b-container">
     <form class="form" id="b-form" [formGroup]="otpPasswordForm">
       <div class="row">
@@ -11,21 +11,7 @@
       </div>
       <div class="row">
         <div class="col-sm-12">
-<!--          <div class="form-group">-->
-<!--            <label>E-mail Address</label>-->
-<!--            <input-->
-<!--              class="form__input form-control"-->
-<!--              type="email"-->
-<!--              placeholder="E-mail Address"-->
-<!--              [ngClass]="{ 'is-invalid': submitted && form['email'].errors }" placeholder="E-mail Address" formControlName="email" name="email"-->
-<!--              required-->
-<!--            />-->
 
-<!--            <span *ngIf="submitted || form['email'].touched || form['email'].dirty && form['email'].invalid" class="info-msg text-danger">-->
-<!--                <small *ngIf="form['email'].errors && form['email'].errors?.['required']">Email is required.</small>-->
-<!--                <small *ngIf="form['email'].errors && form['email'].errors?.['minlength']">Please enter a valid email.</small>-->
-<!--            </span>-->
-<!--          </div>-->
           <div class="form-group">
             <label>One-Time Password</label>
             <input class="form__input form-control"
@@ -57,4 +43,88 @@
 
     </form>
   </div>
+</div> -->
+
+
+
+
+<div class="auth-form">
+
+  <div class="auth-form-header">
+    <div class="auth-form-icon">
+      <i class="fa fa-envelope-open-o"></i>
+    </div>
+
+    <h2>Activate Your Account</h2>
+    <p>One more step to start using your StudySync account.</p>
+  </div>
+
+  <div class="auth-info-message">
+    <i class="fa fa-envelope"></i>
+
+    <span>
+      Please enter the One-Time Password (OTP) sent to
+      your registered email address to verify your account.
+    </span>
+  </div>
+
+  <form
+    [formGroup]="otpPasswordForm"
+    (ngSubmit)="onSubmit()"
+    novalidate>
+
+    <div class="auth-field">
+
+      <label for="otp">
+        One-Time Password <span class="auth-required">*</span>
+      </label>
+
+      <input
+        id="otp"
+        type="text"
+        inputmode="numeric"
+        autocomplete="one-time-code"
+        maxlength="6"
+        class="auth-input auth-input-no-icon auth-otp-input"
+        placeholder="------"
+        formControlName="otp"
+        [ngClass]="{
+          'is-invalid': (submitted || form['otp'].touched) && form['otp'].invalid
+        }"
+      />
+
+      <div class="auth-validation">
+        <small *ngIf="(submitted || form['otp'].touched) && form['otp'].errors?.['required']">
+          One-Time Password is required.
+        </small>
+
+        <small *ngIf="(submitted || form['otp'].touched) && form['otp'].errors?.['pattern']">
+          Please enter a valid OTP.
+        </small>
+      </div>
+
+    </div>
+
+    <!-- Error Message -->
+    <div class="auth-error-message" *ngIf="errorMessage">
+      <i class="fa fa-exclamation-circle"></i>
+      <span>{{ errorMessage }}</span>
+    </div>
+
+    <button
+      type="submit"
+      class="auth-submit-btn"
+      [disabled]="isSubmitting || otpPasswordForm.pending">
+      <span>{{ btnStatus }}</span>
+      <i class="fa fa-check-circle"></i>
+    </button>
+
+    <div class="auth-expiry">
+      OTP expires in
+      <strong>{{ expiryNumber }} seconds</strong>.
+    </div>
+
+  </form>
+
 </div>
+

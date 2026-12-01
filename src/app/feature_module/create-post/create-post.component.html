@@ -1,4 +1,4 @@
-<div class="row mt-3">
+<!-- <div class="row mt-3">
   <div class="col-md-12">
     <div class="page-title-box d-flex align-items-center">
       <i class="fa fa-arrow-left cursor-pointer" (click)="onNavigateBack()"></i>
@@ -85,39 +85,12 @@
 
   <app-file-upload (image)="getImages($event)"></app-file-upload>
 
-<!--        <div class="row mb-3">-->
-<!--          <div class="col-md-12">-->
-<!--            <div class="form-group">-->
-<!--              <label> Upload Image </label>-->
-
-<!--              <input-->
-<!--                type="file"-->
-<!--                name="image"-->
-<!--                id="imagepicker"-->
-<!--                accept="image/*"-->
-<!--                [multiple]="false"-->
-<!--                (change)="uploadFile($event)"-->
-<!--                class="form-control"-->
-<!--              />-->
-<!--              <div class="text-info text-center" [hidden]="!uploadPercent || uploadPercent == 100">-->
-<!--                uploading {{ uploadPercent | number: "1.0-0" }} % of 100% <br />-->
-<!--                Please wait a little...-->
-<!--              </div>-->
-<!--              <div class="text-success text-uppercase text-center" *ngIf="uploadPercent == 100">-->
-<!--                Upload finished-->
-<!--              </div>-->
-<!--            </div>-->
-<!--          </div>-->
-<!--        </div>-->
-
         <div class="row">
           <div class="col-md-12">
-<!--            [disabled]="!postRequestModel.postImages?.length"-->
             <div class="form-group text-center">
               <button type="submit" (click)="onNavigateBack()" class="btn btn-primary me-2" >
                 Cancel
               </button>
-<!--              [disabled]="!postRequestModel.postImages?.length"-->
               <button class="btn btn-primary ms-2" (click)="onSubmit()">
                 Create Post
               </button>
@@ -127,8 +100,268 @@
       </form>
     </div>
   </div>
-<!--  <div class="col col-md-6" *ngIf="postRequestModel.postImages?.length">-->
-<!--    <h3 class="text-success text-center text-uppercase">Uploaded Image</h3>-->
-<!--    <img *ngFor="let img of postRequestModel.postImages" [src]="img" alt="Uploaded Image" class="img-fluid w-100" />-->
-<!--  </div>-->
+</div> -->
+
+
+
+
+
+<div class="create-post-page">
+
+  <!-- PAGE HEADER -->
+  <div class="page-heading">
+
+    <button
+      type="button"
+      class="back-button"
+      (click)="onNavigateBack()"
+      aria-label="Go back">
+
+      <i class="fa fa-arrow-left"></i>
+
+    </button>
+
+    <div class="heading-content">
+      <h3>Create a Post</h3>
+      <p>Share your thoughts, ideas and experiences with others.</p>
+    </div>
+
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="create-post-container">
+
+    <div class="create-post-card">
+
+      <!-- FORM HEADER -->
+      <div class="form-header">
+
+        <div class="form-header-icon">
+          <i class="fa fa-pencil"></i>
+        </div>
+
+        <div>
+          <h4>What's on your mind?</h4>
+          <p>Create something worth sharing with your community.</p>
+        </div>
+
+      </div>
+
+      <!-- POST FORM -->
+      <form [formGroup]="postForm" (ngSubmit)="onSubmit()">
+
+        <div class="form-content">
+
+          <!-- TOPIC -->
+          <div class="form-group">
+
+            <label for="postName">
+              Topic
+              <span class="required">*</span>
+            </label>
+
+            <div class="input-wrapper">
+
+              <i class="fa fa-heading input-icon"></i>
+
+              <input
+                type="text"
+                id="postName"
+                name="postName"
+                class="form-control custom-input"
+                placeholder="Enter your post topic"
+                formControlName="postName"
+                maxlength="20">
+
+            </div>
+
+            <div
+              class="validation-message"
+              *ngIf="(submitted || form['postName'].touched) && form['postName'].invalid">
+
+              <small *ngIf="form['postName'].errors?.['required']">
+                Topic is required.
+              </small>
+
+              <small *ngIf="form['postName'].errors?.['minlength']">
+                Topic should contain at least 4 characters.
+              </small>
+
+              <small *ngIf="form['postName'].errors?.['maxlength']">
+                Topic cannot exceed 20 characters.
+              </small>
+
+            </div>
+
+          </div>
+
+          <!-- DESCRIPTION -->
+          <div class="form-group">
+
+            <label for="description">
+              Description
+              <span class="required">*</span>
+            </label>
+
+            <div class="textarea-wrapper">
+
+              <textarea
+                id="description"
+                name="description"
+                rows="6"
+                maxlength="1500"
+                class="form-control custom-textarea"
+                placeholder="Share your thoughts, ideas or experiences..."
+                formControlName="description">
+              </textarea>
+
+            </div>
+
+            <div class="field-footer">
+
+              <div
+                class="validation-message"
+                *ngIf="(submitted || form['description'].touched) && form['description'].invalid">
+
+                <small *ngIf="form['description'].errors?.['required']">
+                  Description is required.
+                </small>
+
+                <small *ngIf="form['description'].errors?.['minlength']">
+                  Description should contain at least 4 characters.
+                </small>
+
+                <small *ngIf="form['description'].errors?.['maxlength']">
+                  Description cannot exceed 1500 characters.
+                </small>
+
+              </div>
+
+              <span class="character-limit">
+                {{ postForm.get('description')?.value?.length || 0 }}/1500
+              </span>
+
+            </div>
+
+          </div>
+
+          <!-- GROUP SELECTION -->
+          <div class="form-group">
+
+            <label for="subGroup">
+              Community Group
+              <span class="required">*</span>
+            </label>
+
+            <div class="input-wrapper">
+
+              <i class="fa fa-users input-icon"></i>
+
+              <select
+                id="subGroup"
+                name="subGroup"
+                class="form-control custom-input custom-select"
+                formControlName="subGroup">
+
+                <option value="" disabled>
+                  Select a community group
+                </option>
+
+                <option
+                  *ngFor="let group of subGroup"
+                  [value]="group.id">
+
+                  {{ group.name }}
+
+                </option>
+
+              </select>
+
+            </div>
+
+            <div
+              class="validation-message"
+              *ngIf="(submitted || form['subGroup'].touched) && form['subGroup'].invalid">
+
+              <small *ngIf="form['subGroup'].errors?.['required']">
+                Please select a community group.
+              </small>
+
+            </div>
+
+          </div>
+
+          <!-- IMAGE UPLOAD -->
+          <div class="form-group image-upload-group">
+
+            <label>
+              Attach Image
+              <span class="optional-label">(Optional)</span>
+            </label>
+
+            <div class="upload-container">
+
+              <div class="upload-heading">
+                <div class="upload-icon">
+                  <i class="fa fa-image"></i>
+                </div>
+
+                <div class="upload-description">
+                  <h6>Add an image to your post</h6>
+                  <p>Make your post more engaging with a relevant image.</p>
+                </div>
+              </div>
+
+              <div class="upload-component">
+                <app-file-upload
+                  (image)="getImages($event)">
+                </app-file-upload>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- FORM FOOTER -->
+        <div class="form-footer">
+
+          <div class="footer-note">
+            <i class="fa fa-info-circle"></i>
+            <span>Make sure your post contains appropriate content.</span>
+          </div>
+
+          <div class="form-buttons">
+
+            <button
+              type="button"
+              class="btn-cancel"
+              (click)="onNavigateBack()">
+
+              <i class="fa fa-times"></i>
+              Cancel
+
+            </button>
+
+            <button
+              type="submit"
+              class="btn-create"
+              [disabled]="postForm.invalid">
+
+              <i class="fa fa-paper-plane"></i>
+              Create Post
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
 </div>

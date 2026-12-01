@@ -1,4 +1,4 @@
-<!--<app-create-subgroup></app-create-subgroup>-->
+<!-- <app-create-subgroup></app-create-subgroup>
 <div class="col-md-12 col-xl-8 middle-wrapper mt-5">
   <div class="row">
     <h1>All Groups</h1>
@@ -23,5 +23,149 @@
 
     </div>
   </div>
+</div>
+ -->
+
+
+
+
+<div class="groups-page">
+
+  <!-- Page Header -->
+  <div class="groups-header">
+    <div class="header-content">
+      <div>
+        <h2>All Groups</h2>
+        <p>Discover communities, connect with people, and share your interests.</p>
+      </div>
+
+      <button
+        type="button"
+        class="create-group-btn"
+        (click)="onCreateSubGroup()">
+        <i class="fa fa-plus"></i>
+        <span>Create Group</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Groups List -->
+  <div class="groups-container">
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="!subGroups || subGroups.length === 0">
+      <div class="empty-icon">
+        <i class="fa fa-users"></i>
+      </div>
+
+      <h4>No Groups Available</h4>
+      <p>There are no groups available at the moment. Create one and start building your community.</p>
+
+      <button
+        type="button"
+        class="create-group-btn"
+        (click)="onCreateSubGroup()">
+        <i class="fa fa-plus"></i>
+        Create Your First Group
+      </button>
+    </div>
+
+    <!-- Group Cards -->
+    <div class="groups-grid" *ngIf="subGroups?.length > 0">
+
+      <div
+        class="group-card"
+        *ngFor="let subGroup of subGroups; let i = index">
+
+        <!-- Group Image -->
+        <div class="group-image-wrapper">
+
+          <img
+            *ngIf="subGroup?.images"
+            [src]="'assets/' + subGroup.images"
+            [alt]="subGroup?.name"
+            class="group-image"
+          />
+
+          <div
+            *ngIf="!subGroup?.images"
+            class="group-image-placeholder">
+            <i class="fa fa-users"></i>
+          </div>
+
+          <span class="group-index">
+            Group {{ i + 1 }}
+          </span>
+        </div>
+
+        <!-- Group Details -->
+        <div class="group-content">
+
+          <h4 class="group-name">
+            {{ subGroup?.name }}
+          </h4>
+
+          <p class="group-description">
+            {{ subGroup?.description }}
+          </p>
+
+          <!-- Group Statistics -->
+          <div class="group-stats">
+
+            <div class="stat-item">
+              <div class="stat-icon users-icon">
+                <i class="fa fa-user"></i>
+              </div>
+
+              <div>
+                <strong>{{ subGroup?.users?.length || 0 }}</strong>
+                <span>Members</span>
+              </div>
+            </div>
+
+            <div class="stat-divider"></div>
+
+            <div class="stat-item">
+              <div class="stat-icon posts-icon">
+                <i class="fa fa-file-text-o"></i>
+              </div>
+
+              <div>
+                <strong>{{ subGroup?.numberOfPosts || 0 }}</strong>
+                <span>Posts</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Group Footer -->
+        <div class="group-footer">
+
+          <button
+            *ngIf="subGroup?.canJoinGroup"
+            type="button"
+            class="join-group-btn"
+            (click)="onJoinSubGroup(subGroup)">
+            <i class="fa fa-plus-circle"></i>
+            Join Group
+          </button>
+
+          <div
+            *ngIf="!subGroup?.canJoinGroup"
+            class="joined-label">
+            <i class="fa fa-check-circle"></i>
+            Already a Member
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
 </div>
 

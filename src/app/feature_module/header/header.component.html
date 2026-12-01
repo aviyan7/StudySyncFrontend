@@ -126,9 +126,8 @@
 <!--</div>-->
 
 
-<div class="wrapper d-flex">
+<!-- <div class="wrapper d-flex">
   <div class="sidebar">
-<!--    <small class="text-muted pl-3">Study Sync</small>-->
     <img src="assets/logoz.png" class="img m-lg-2">
     <ul>
       <li class="nav-item">
@@ -148,4 +147,182 @@
       </li>
     </ul>
   </div>
+</div> -->
+
+
+
+<div class="sidebar-wrapper">
+
+  <!-- MOBILE MENU BUTTON -->
+  <button
+    type="button"
+    class="mobile-menu-button"
+    (click)="toggleSidebar()"
+    aria-label="Toggle navigation">
+
+    <i class="fa"
+       [ngClass]="isSidebarOpen ? 'fa-times' : 'fa-bars'">
+    </i>
+
+  </button>
+
+  <!-- MOBILE OVERLAY -->
+  <div
+    class="sidebar-overlay"
+    *ngIf="isSidebarOpen"
+    (click)="closeSidebar()">
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside
+    class="sidebar"
+    [class.sidebar-open]="isSidebarOpen">
+
+    <!-- LOGO -->
+    <div class="sidebar-header">
+
+      <a routerLink="/home/dashboard" (click)="closeSidebar()">
+        <img
+          src="assets/logoz.png"
+          class="sidebar-logo"
+          alt="Application Logo">
+      </a>
+
+      <button
+        type="button"
+        class="mobile-close-button"
+        (click)="closeSidebar()"
+        aria-label="Close navigation">
+
+        <i class="fa fa-times"></i>
+
+      </button>
+
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="sidebar-content">
+
+      <p class="sidebar-section-title">
+        MAIN MENU
+      </p>
+
+      <ul class="sidebar-nav">
+
+        <!-- HOME -->
+        <li class="nav-item">
+
+          <a
+            routerLink="/home/dashboard"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="nav-link"
+            (click)="closeSidebar()">
+
+            <i class="fa fa-home nav-icon"></i>
+
+            <span>Home</span>
+
+          </a>
+
+        </li>
+
+        <!-- CREATE POST -->
+        <li class="nav-item">
+
+          <a
+            href="javascript:void(0)"
+            class="nav-link"
+            (click)="onCreateNewPost(); closeSidebar()">
+
+            <i class="fa fa-pencil-square-o nav-icon"></i>
+
+            <span>Create Post</span>
+
+          </a>
+
+        </li>
+
+        <!-- GROUP -->
+        <li class="nav-item">
+
+          <a
+            href="javascript:void(0)"
+            class="nav-link"
+            (click)="onCreateNewSubGroup(); closeSidebar()">
+
+            <i class="fa fa-users nav-icon"></i>
+
+            <span>Groups</span>
+
+          </a>
+
+        </li>
+
+      </ul>
+
+      <!-- ACCOUNT SECTION -->
+      <p class="sidebar-section-title account-title">
+        ACCOUNT
+      </p>
+
+      <ul class="sidebar-nav">
+
+        <!-- USER PROFILE -->
+        <li class="nav-item">
+
+          <a
+            href="javascript:void(0)"
+            class="nav-link"
+            (click)="onUserProfile(); closeSidebar()">
+
+            <i class="fa fa-user-circle-o nav-icon"></i>
+
+            <span>User Profile</span>
+
+          </a>
+
+        </li>
+
+        <!-- LOGOUT -->
+        <li class="nav-item logout-item">
+
+          <a
+            href="javascript:void(0)"
+            class="nav-link"
+            (click)="onLogout(); closeSidebar()">
+
+            <i class="fa fa-sign-out nav-icon"></i>
+
+            <span>Log Out</span>
+
+          </a>
+
+        </li>
+
+      </ul>
+
+    </div>
+
+    <!-- SIDEBAR FOOTER -->
+    <div class="sidebar-footer">
+
+      <div class="footer-content">
+
+        <div class="footer-icon">
+          <i class="fa fa-lightbulb-o"></i>
+        </div>
+
+        <div>
+          <p>Stay Connected</p>
+          <span>Share ideas and grow together.</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </aside>
+
 </div>
+

@@ -1,4 +1,4 @@
-<div class="row mt-3">
+<!-- <div class="row mt-3">
   <div class="col-md-12">
     <div class="page-title-box d-flex align-items-center">
       <i class="fa fa-arrow-left cursor-pointer" (click)="onNavigateBack()"></i>
@@ -61,72 +61,6 @@
             </div>
           </div>
         </div>
-<!--        <div class="row">-->
-<!--&lt;!&ndash;          <input type="file" (change)="onFileSelected($event)" accept="image/*" formControlName="image" multiple>&ndash;&gt;-->
-<!--&lt;!&ndash;          <div class="progress-bar" [style.width.%]="uploadProgress" *ngIf="subGroupForm?.get('image')?.value">&ndash;&gt;-->
-<!--&lt;!&ndash;            {{ uploadProgress }}%&ndash;&gt;-->
-<!--&lt;!&ndash;          </div>&ndash;&gt;-->
-<!--&lt;!&ndash;          <br>&ndash;&gt;-->
-<!--&lt;!&ndash;          <img *ngIf="previewUrl" [src]="previewUrl" alt="Preview" class="mt-2">&ndash;&gt;-->
-<!--&lt;!&ndash;          <button *ngIf="previewUrl" (click)="deletePreview()" class="mt-2">Delete Preview</button>&ndash;&gt;-->
-
-<!--          <div *ngFor="let progressInfo of progressInfos" class="mb-2">-->
-<!--            <span>{{ progressInfo.fileName }}</span>-->
-<!--            <div class="progress">-->
-<!--              <div-->
-<!--                class="progress-bar progress-bar-info progress-bar-striped"-->
-<!--                role="progressbar"-->
-<!--                attr.aria-valuenow="{{ progressInfo.value }}"-->
-<!--                aria-valuemin="0"-->
-<!--                aria-valuemax="100"-->
-<!--                [ngStyle]="{ width: progressInfo.value + '%' }"-->
-<!--              >-->
-<!--                {{ progressInfo.value }}%-->
-<!--              </div>-->
-<!--            </div>-->
-<!--          </div>-->
-
-<!--          <div class="row">-->
-<!--            <div class="col-8">-->
-<!--              <label class="btn btn-default p-0">-->
-<!--                <input type="file" accept="image/*" multiple (change)="selectFiles($event)" />-->
-<!--              </label>-->
-<!--            </div>-->
-
-<!--            <div class="col-4">-->
-<!--              <button-->
-<!--                class="btn btn-success btn-sm"-->
-<!--                [disabled]="!selectedFiles"-->
-<!--                (click)="uploadFiles()"-->
-<!--              >-->
-<!--                Upload-->
-<!--              </button>-->
-<!--            </div>-->
-<!--          </div>-->
-
-<!--          <div>-->
-<!--            <img *ngFor='let preview of previews' [src]="preview" class="preview">-->
-<!--          </div>-->
-
-<!--          <div *ngIf="message.length" class="alert alert-secondary my-3" role="alert">-->
-<!--            <ul *ngFor="let msg of message; let i = index">-->
-<!--              <li>{{ msg }}</li>-->
-<!--            </ul>-->
-<!--          </div>-->
-
-<!--          <div class="card mt-3" *ngIf="imageInfos">-->
-<!--            <div class="card-header">List of Images</div>-->
-<!--            <ul-->
-<!--              class="list-group list-group-flush"-->
-<!--              *ngFor="let image of imageInfos | async"-->
-<!--            >-->
-<!--              <li class="list-group-item">-->
-<!--                <p><a href="{{ image.url }}">{{ image.name }}</a></p>-->
-<!--                <img src="{{ image.url }}" alt="{{ image.name }}" height="80px" />-->
-<!--              </li>-->
-<!--            </ul>-->
-<!--          </div>-->
-<!--        </div>-->
 
         <app-file-upload (image)="getImages($event)"></app-file-upload>
 
@@ -145,4 +79,185 @@
       </form>
     </div>
   </div>
+</div> -->
+
+
+
+
+
+<div class="create-group-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="page-heading">
+      <button
+        type="button"
+        class="back-button"
+        aria-label="Go back"
+        (click)="onNavigateBack()">
+        <i class="fa fa-arrow-left"></i>
+      </button>
+
+      <div>
+        <h4>Create a Group</h4>
+        <p>Create a community and bring people together.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Form -->
+  <div class="group-form-wrapper">
+    <div class="group-card">
+
+      <div class="card-header">
+        <div class="header-icon">
+          <i class="fa fa-users"></i>
+        </div>
+
+        <div>
+          <h5>Group Information</h5>
+          <p>Provide the basic details about your group.</p>
+        </div>
+      </div>
+
+      <form
+        [formGroup]="subGroupForm"
+        (ngSubmit)="onSubmit()"
+        novalidate>
+
+        <div class="card-content">
+
+          <!-- Group Name -->
+          <div class="form-field">
+            <label for="name">
+              Group Name <span class="required">*</span>
+            </label>
+
+            <input
+              type="text"
+              class="form-control"
+              id="name"
+              name="name"
+              formControlName="name"
+              placeholder="e.g. Technology Enthusiasts"
+              maxlength="20"
+              autocomplete="off"
+              [class.is-invalid]="
+                (submitted || form['name'].touched) &&
+                form['name'].invalid
+              "
+            />
+
+            <div class="field-footer">
+              <div class="validation-message">
+                <small *ngIf="(submitted || form['name'].touched) && form['name'].errors?.['required']">
+                  Group name is required.
+                </small>
+
+                <small *ngIf="(submitted || form['name'].touched) && form['name'].errors?.['minlength']">
+                  Group name must contain at least 4 characters.
+                </small>
+
+                <small *ngIf="(submitted || form['name'].touched) && form['name'].errors?.['maxlength']">
+                  Group name cannot exceed 20 characters.
+                </small>
+              </div>
+
+              <span class="character-count">
+                {{ form['name'].value?.length || 0 }}/20
+              </span>
+            </div>
+          </div>
+
+          <!-- Group Description -->
+          <div class="form-field">
+            <label for="description">
+              What is the Group About?
+              <span class="required">*</span>
+            </label>
+
+            <textarea
+              class="form-control description-input"
+              id="description"
+              name="description"
+              rows="6"
+              formControlName="description"
+              placeholder="Describe your group, its purpose, interests, and what members can expect..."
+              maxlength="1500"
+              [class.is-invalid]="
+                (submitted || form['description'].touched) &&
+                form['description'].invalid
+              ">
+            </textarea>
+
+            <div class="field-footer">
+              <div class="validation-message">
+                <small *ngIf="(submitted || form['description'].touched) && form['description'].errors?.['required']">
+                  Group description is required.
+                </small>
+
+                <small *ngIf="(submitted || form['description'].touched) && form['description'].errors?.['minlength']">
+                  Description must contain at least 4 characters.
+                </small>
+
+                <small *ngIf="(submitted || form['description'].touched) && form['description'].errors?.['maxlength']">
+                  Description cannot exceed 1500 characters.
+                </small>
+              </div>
+
+              <span class="character-count">
+                {{ form['description'].value?.length || 0 }}/1500
+              </span>
+            </div>
+          </div>
+
+          <!-- Group Image -->
+          <div class="form-field image-upload-field">
+            <div class="upload-heading">
+              <label>Group Image</label>
+              <span class="optional-label">Optional</span>
+            </div>
+
+            <p class="field-hint">
+              Add an image that represents your group and makes it easier to recognize.
+            </p>
+
+            <div class="upload-container">
+              <app-file-upload
+                (image)="getImages($event)">
+              </app-file-upload>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Form Footer -->
+        <div class="form-footer">
+          <p class="footer-note">
+            <i class="fa fa-info-circle"></i>
+            Fields marked with <span class="required">*</span> are required.
+          </p>
+
+          <div class="form-actions">
+            <button
+              type="button"
+              class="btn-cancel"
+              (click)="onNavigateBack()">
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              class="btn-create"
+              [disabled]="subGroupForm.pending">
+              <i class="fa fa-plus"></i>
+              Create Group
+            </button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
 </div>

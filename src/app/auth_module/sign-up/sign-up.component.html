@@ -1,4 +1,4 @@
-<div class="main">
+<!-- <div class="main">
   <div class="container b-container p-3" id="b-container">
     <form class="form" id="b-form" [formGroup]="signUpForm">
       <div class="row mb-3">
@@ -131,4 +131,207 @@
       </div>
     </form>
   </div>
+</div> -->
+
+
+
+
+
+
+<div class="auth-form">
+
+  <div class="auth-form-header">
+    <div class="auth-form-icon">
+      <i class="fa fa-user-plus"></i>
+    </div>
+
+    <h2>Create Your Account</h2>
+    <p>Join StudySync and become part of our community.</p>
+  </div>
+
+  <form
+    [formGroup]="signUpForm"
+    (ngSubmit)="onSubmit()"
+    novalidate>
+
+    <!-- First Name -->
+    <div class="auth-field">
+      <label for="firstName">First Name <span class="auth-required">*</span></label>
+
+      <div class="auth-input-wrapper">
+        <i class="fa fa-user auth-input-icon"></i>
+
+        <input
+          id="firstName"
+          type="text"
+          class="auth-input"
+          placeholder="Enter first name"
+          formControlName="firstName"
+          autocomplete="given-name"
+          [ngClass]="{'is-invalid': (submitted || form['firstName'].touched) && form['firstName'].invalid}"
+        />
+      </div>
+
+      <div class="auth-validation">
+        <small *ngIf="(submitted || form['firstName'].touched) && form['firstName'].errors?.['required']">
+          First name is required.
+        </small>
+        <small *ngIf="(submitted || form['firstName'].touched) && form['firstName'].errors?.['minlength']">
+          First name must contain at least 3 characters.
+        </small>
+        <small *ngIf="(submitted || form['firstName'].touched) && form['firstName'].errors?.['maxlength']">
+          First name cannot exceed 25 characters.
+        </small>
+      </div>
+    </div>
+
+    <!-- Last Name -->
+    <div class="auth-field">
+      <label for="lastName">Last Name <span class="auth-required">*</span></label>
+
+      <div class="auth-input-wrapper">
+        <i class="fa fa-user auth-input-icon"></i>
+
+        <input
+          id="lastName"
+          type="text"
+          class="auth-input"
+          placeholder="Enter last name"
+          formControlName="lastName"
+          autocomplete="family-name"
+          [ngClass]="{'is-invalid': (submitted || form['lastName'].touched) && form['lastName'].invalid}"
+        />
+      </div>
+
+      <div class="auth-validation">
+        <small *ngIf="(submitted || form['lastName'].touched) && form['lastName'].errors?.['required']">
+          Last name is required.
+        </small>
+        <small *ngIf="(submitted || form['lastName'].touched) && form['lastName'].errors?.['minlength']">
+          Last name must contain at least 3 characters.
+        </small>
+        <small *ngIf="(submitted || form['lastName'].touched) && form['lastName'].errors?.['maxlength']">
+          Last name cannot exceed 25 characters.
+        </small>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="auth-field">
+      <label for="signupEmail">E-mail Address <span class="auth-required">*</span></label>
+
+      <div class="auth-input-wrapper">
+        <i class="fa fa-envelope auth-input-icon"></i>
+
+        <input
+          id="signupEmail"
+          type="email"
+          class="auth-input"
+          placeholder="Enter email address"
+          formControlName="email"
+          autocomplete="email"
+          [ngClass]="{'is-invalid': (submitted || form['email'].touched) && form['email'].invalid}"
+        />
+      </div>
+
+      <div class="auth-validation">
+        <small *ngIf="(submitted || form['email'].touched) && form['email'].errors?.['required']">
+          Email is required.
+        </small>
+        <small *ngIf="(submitted || form['email'].touched) && (form['email'].errors?.['pattern'] || form['email'].errors?.['email'])">
+          Please enter a valid email address.
+        </small>
+      </div>
+    </div>
+
+    <!-- Address -->
+    <div class="auth-field">
+      <label for="address">Address <span class="auth-required">*</span></label>
+
+      <div class="auth-input-wrapper">
+        <i class="fa fa-map-marker auth-input-icon"></i>
+
+        <input
+          id="address"
+          type="text"
+          class="auth-input"
+          placeholder="Enter your address"
+          formControlName="address"
+          autocomplete="street-address"
+          [ngClass]="{'is-invalid': (submitted || form['address'].touched) && form['address'].invalid}"
+        />
+      </div>
+
+      <div class="auth-validation">
+        <small *ngIf="(submitted || form['address'].touched) && form['address'].errors?.['required']">
+          Address is required.
+        </small>
+      </div>
+    </div>
+
+    <!-- Password -->
+    <div class="auth-field">
+      <label for="signupPassword">Password <span class="auth-required">*</span></label>
+
+      <div class="auth-input-wrapper">
+        <i class="fa fa-lock auth-input-icon"></i>
+
+        <input
+          id="signupPassword"
+          [type]="showPassword ? 'text' : 'password'"
+          class="auth-input"
+          placeholder="Create a password"
+          formControlName="password"
+          autocomplete="new-password"
+          [ngClass]="{'is-invalid': (submitted || form['password'].touched) && form['password'].invalid}"
+        />
+
+        <button
+          type="button"
+          class="auth-password-toggle"
+          (click)="onPasswordToggle()"
+          [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+          <i class="fa" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+        </button>
+      </div>
+
+      <div class="auth-validation">
+        <small *ngIf="(submitted || form['password'].touched) && form['password'].errors?.['required']">
+          Password is required.
+        </small>
+        <small *ngIf="(submitted || form['password'].touched) && form['password'].errors?.['minlength']">
+          Password must have at least 6 characters.
+        </small>
+      </div>
+    </div>
+
+    <!-- Error -->
+    <div class="auth-error-message" *ngIf="errorMessage">
+      <i class="fa fa-exclamation-circle"></i>
+      <span>{{ errorMessage }}</span>
+    </div>
+
+    <!-- Submit -->
+    <button
+      type="submit"
+      class="auth-submit-btn"
+      [disabled]="isLoading || signUpForm.pending">
+      <span>{{ btnStatus }}</span>
+      <i class="fa fa-arrow-right"></i>
+    </button>
+
+    <!-- Login Link -->
+    <div class="auth-link-section">
+      <span>Already have an account?</span>
+
+      <a
+        href="javascript:void(0)"
+        class="auth-form-link"
+        (click)="onClickToLogin()">
+        Login Here
+      </a>
+    </div>
+
+  </form>
+
 </div>
