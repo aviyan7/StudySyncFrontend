@@ -19,7 +19,9 @@ export class AllPostsComponent implements OnInit {
   showAllComments: boolean = false;
   loading = false;
   currentPage = 0;
-  pageSize = 1;
+  pageSize = 10;
+  searchTerm = '';
+  lastPage = false;
 
   allPosts: Array<any> = new Array<any>();
 
@@ -32,40 +34,58 @@ export class AllPostsComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    if(localStorage.getItem('allPost')){
-      let a = localStorage.getItem('allPost');
-      this.allPosts.push(a);
-      this.allPosts = JSON.parse(this.allPosts[0]);
-      localStorage.removeItem('allPost');
-    } else {
-      this.getAllPosts();
-      this.getUserDetails();
-    }
+    this.getAllPosts(true);
+    this.getUserDetails();
   }
 
   getPostAfterComment(event: any){
-    console.log("eve",event);
     this.allPosts?.forEach((f: any)=>{
       if(f?.id==event?.id){
         f.comment = event?.comment;
       }
     })
-    localStorage.setItem('allPost',JSON.stringify(this.allPosts));
-    window.location.reload();
   }
 
-  getAllPosts() {
+  getAllPosts(reset: boolean = false) {
+    if (this.loading || (this.lastPage && !reset)) {
+      return;
+    }
+    if (reset) {
+      this.currentPage = 0;
+      this.lastPage = false;
+      this.allPosts = [];
+    }
+
+    this.loading = true;
     this.featureService.getAllPosts(this.currentPage, this.pageSize).subscribe({
       next: (res: any) => {
-        console.log("allpos",res?.content);
-        // this.allPosts.push(...res?.content);
-        this.allPosts.push(...res?.content);
-        // this.allPosts = res?.content;
+        const posts = res?.content || res || [];
+        const uniquePosts = posts.filter((post: any) =>
+          !this.allPosts.some(existing => existing.id === post.id)
+        );
+        this.allPosts.push(...uniquePosts);
+        this.lastPage = res?.last === true || posts.length < this.pageSize;
+        this.currentPage++;
       },
       error: (err: any) => {
         this.toastr.error("Something went wrong and unable to get posts", "Error Occurs");
       },
+      complete: () => {
+        this.loading = false;
+      }
     });
+  }
+
+  get filteredPosts(): Array<any> {
+    const term = this.searchTerm.trim().toLowerCase();
+    if (!term) {
+      return this.allPosts;
+    }
+    return this.allPosts.filter(post =>
+      `${post?.postName || ''} ${post?.description || ''} ${post?.userName || ''}`
+        .toLowerCase()
+        .includes(term)
+    );
   }
 
   sellAllComments(data: boolean){
@@ -129,8 +149,7 @@ export class AllPostsComponent implements OnInit {
     const docHeight = Math.max(body.scrollHeight, body.offsetHeight, html.clientHeight, html.scrollHeight, html.offsetHeight);
 
     const windowBottom = windowHeight + window.pageYOffset;
-    if (windowBottom >= docHeight && !this.loading) {
-      this.currentPage++;
+    if (windowBottom >= docHeight - 200 && !this.loading && !this.lastPage) {
       this.getAllPosts();
     }
   }

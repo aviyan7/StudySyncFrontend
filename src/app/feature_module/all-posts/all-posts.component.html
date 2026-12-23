@@ -91,7 +91,28 @@
 <!--  </div>-->
 <!--</div>-->
 
-  <div class="no-posts" *ngIf="!Object.values(allPosts).length">
+  <div class="post-search mb-3" *ngIf="allPosts.length">
+    <div class="input-group">
+      <span class="input-group-text"><i class="fa fa-search"></i></span>
+      <input
+        type="search"
+        class="form-control"
+        [value]="searchTerm"
+        (input)="searchTerm = $any($event.target).value"
+        placeholder="Search posts by topic, description or author"
+        aria-label="Search posts">
+    </div>
+  </div>
+
+  <div class="no-posts" *ngIf="allPosts.length && !filteredPosts.length">
+    <div class="row">
+      <div class="col-md-12 noPost">
+        <p>No posts match your search.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="no-posts" *ngIf="!allPosts.length && !loading">
     <div class="row">
       <div class="col-md-12 noPost">
         <p>No posts available.</p>
@@ -100,7 +121,7 @@
     </div>
   </div>
 
-  <app-post [allUserPosts]="allPosts" (postTriggered)="getPostAfterComment($event)"></app-post>
+  <app-post [allUserPosts]="filteredPosts" (postTriggered)="getPostAfterComment($event)"></app-post>
 <app-scrolltotop></app-scrolltotop>
 
 

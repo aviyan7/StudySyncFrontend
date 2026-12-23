@@ -13,10 +13,10 @@ const routes: Routes = [
     path: '', component: MainBaseComponent,
     children: [
       {path: 'dashboard', component: DashboardComponent, data: {title: 'Application Dashboard'}, canActivate: [AuthGuard]},
-      {path: 'create-new-post', component: CreatePostComponent, data: {title: 'Post Your Idea'}},
-      {path: 'create-new-subGroup', component: CreateSubgroupComponent, data: {title: 'Create New Group'}},
-      {path: 'group', component: SubGroupComponent, data: {title: 'Group'}},
-      {path: 'user-profile', component: UserProfileComponent, data: {title: 'User Profile'}}
+      {path: 'create-new-post', component: CreatePostComponent, data: {title: 'Post Your Idea'}, canActivate: [AuthGuard]},
+      {path: 'create-new-subGroup', component: CreateSubgroupComponent, data: {title: 'Create New Group'}, canActivate: [AuthGuard]},
+      {path: 'group', component: SubGroupComponent, data: {title: 'Group'}, canActivate: [AuthGuard]},
+      {path: 'user-profile', component: UserProfileComponent, data: {title: 'User Profile'}, canActivate: [AuthGuard]}
     ]
   }
 ];

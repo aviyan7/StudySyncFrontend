@@ -17,26 +17,22 @@ export class AuthInterceptor implements HttpInterceptor {
       return next.handle(request);
     }
     const token = localStorage.getItem('token');
-    console.log("token", token);
     if (token) {
-      const tokenExpiration = new Date(0);
-      tokenExpiration.setUTCSeconds(JSON.parse(atob(token.split('.')[1])).exp);
-      if (tokenExpiration < new Date()) {
-        this.toastr.error("Token Expired !!!");
-        console.log(localStorage);
-        localStorage.clear();
-        this.router.navigate(['/login']);
-        return next.handle(request);
-      }
+      request = request.clone({
+        setHeaders: {Authorization: `Bearer ${token}`}
+      });
     }
 
-    request = request.clone({
-      headers: request.headers.set(
-        'Authorization', 'Bearer ' + token
-      )
-    });
-
-    console.log("request", request);
-  return next.handle(request);
+    return next.handle(request).pipe(
+      catchError((error: HttpErrorResponse) => {
+        if (error.status === 401) {
+          localStorage.removeItem('token');
+          localStorage.removeItem('role');
+          this.toastr.warning('Your session has expired. Please sign in again.', 'Session expired');
+          this.router.navigate(['/auth/login']);
+        }
+        return throwError(() => error);
+      })
+    );
   }
 }

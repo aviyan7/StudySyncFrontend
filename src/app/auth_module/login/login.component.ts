@@ -7,6 +7,7 @@ import {
 import {Router} from '@angular/router';
 import {AuthService} from '../services/auth.service';
 import {ToastrService} from 'ngx-toastr';
+import {finalize} from 'rxjs';
 
 @Component({
   selector: 'app-login',
@@ -56,44 +57,49 @@ export class LoginComponent implements OnInit {
   }
 
   onSubmit(): void {
-  this.submitted = true;
+    this.submitted = true;
 
-  if (this.loginForm.invalid || this.isSubmitting) {
-    this.loginForm.markAllAsTouched();
-    return;
+    if (this.loginForm.invalid || this.isSubmitting) {
+      this.loginForm.markAllAsTouched();
+      return;
+    }
+
+    this.onUserLogin(this.loginForm.value);
   }
-
-  this.onUserLogin(this.loginForm.value);
-}
 
   get form(): { [key: string]: AbstractControl } {
     return this.loginForm.controls;
   }
 
   onUserLogin(loginDetails: any) {
-    this.submitted = true;
-    if (this.loginForm.valid) {
-      this.btnStatus = 'Please Wait ...';
-      const { email, password } = loginDetails;
-      this.authService.loginUser(loginDetails).subscribe((response: any)=>{
-              console.log("hhh",response);
-              if(localStorage.getItem('role')=='ADMIN'){
-                this.router.navigate(['/admin']);
-              } else {
-                this.router.navigate(['/home/dashboard']);
-              }
-              // localStorage.setItem('role', response?.role[0]?.authority);
-              this.toastr.success('Sign In successfully !', 'Success');
-
-              // if(response?.role[0]?.authority == 'ADMIN'){
-              //   this.router.navigate(['/admin/']);
-              // } else {
-              //   this.router.navigate(['/home/dashboard']);
-              // }
-      }, (error: any)=>{
-        this.toastr.warning('Credentials do not match !', 'Warning');
-      })
+    if (!this.loginForm.valid || this.isSubmitting) {
+      return;
     }
+
+    this.isSubmitting = true;
+    this.isLoading = true;
+    this.btnStatus = 'Please Wait ...';
+    this.errorMessage = '';
+
+    this.authService.loginUser(loginDetails).pipe(
+      finalize(() => {
+        this.isSubmitting = false;
+        this.isLoading = false;
+        this.btnStatus = 'Sign In';
+      })
+    ).subscribe({
+      next: () => {
+        const role = localStorage.getItem('role');
+        this.router.navigate([role === 'ADMIN' ? '/admin' : '/home/dashboard']);
+        this.toastr.success('Signed in successfully.', 'Success');
+      },
+      error: (error: any) => {
+        this.errorMessage = error?.status === 401
+          ? 'Invalid email or password.'
+          : 'Unable to sign in right now. Please try again.';
+        this.toastr.warning(this.errorMessage, 'Sign in failed');
+      }
+    });
   }
 
   onLogOut(){

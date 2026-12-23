@@ -51,14 +51,9 @@ export class HeaderComponent implements OnInit {
   }
 
   onLogout() {
-    // this.authService.onSignOut().then(() => {
-    //   this.toastr.success("Sign Out Successfully !", "Success");
-    //   this.router.navigate(['/auth/login']);
-    // }, (error: any) => {
-    //   this.toastr.error("Something went wrong, unable to sign out !", "Error Occurs");
-    // });
-    localStorage.clear();
-    this.router.navigate(['/']);
+    this.authService.onSignOut();
+    this.toastr.success("Signed out successfully.", "Success");
+    this.router.navigate(['/auth/login']);
   }
 
   onUserProfile(){

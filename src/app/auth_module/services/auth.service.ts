@@ -36,17 +36,23 @@ export class AuthService {
   }
 
   loginUser(data: any): Observable<any>{
-    return this.httpClient.post(this.baseUrl.concat(this.apiUrlEndPoint2),data).pipe(
-      map((res: any)=>{
-        if(res){
-          console.log("resiiii",res);
-          let a: any;
-          a = jwt_decode(res?.token);
-          localStorage.setItem('role',a?.role[0]?.authority);
-          localStorage.setItem('token',res?.token);
-          this.isAuthenticate = true;
-          return res;
+    return this.httpClient.post(this.baseUrl.concat(this.apiUrlEndPoint2), data).pipe(
+      map((res: any) => {
+        const token = res?.token;
+        if (!token) {
+          throw new Error('Authentication response did not include a token.');
         }
+
+        const decoded: any = jwt_decode(token);
+        const authority = decoded?.role?.[0]?.authority
+          || decoded?.roles?.[0]?.authority
+          || decoded?.role
+          || '';
+
+        localStorage.setItem('role', authority);
+        localStorage.setItem('token', token);
+        this.isAuthenticate = true;
+        return res;
       })
     );
   }
@@ -82,8 +88,9 @@ export class AuthService {
   }
 
   onSignOut() {
-    return this.isAuthenticate = false;
-    // return this.auth.signOut();
+    localStorage.removeItem('token');
+    localStorage.removeItem('role');
+    this.isAuthenticate = false;
   }
 
   sendVerificationEmailLink(user: any) {
@@ -97,7 +104,25 @@ export class AuthService {
   }
 
   isAuthenticated(): boolean {
-    return this.isAuthenticate;
+    const token = localStorage.getItem('token');
+    if (!token) {
+      this.isAuthenticate = false;
+      return false;
+    }
+
+    try {
+      const decoded: any = jwt_decode(token);
+      if (!decoded?.exp) {
+        return false;
+      }
+      this.isAuthenticate = decoded.exp * 1000 > Date.now();
+      return this.isAuthenticate;
+    } catch {
+      this.isAuthenticate = false;
+      localStorage.removeItem('token');
+      localStorage.removeItem('role');
+      return false;
+    }
   }
 
   onVerifyOTP(otp: any) {

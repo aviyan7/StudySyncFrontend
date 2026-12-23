@@ -34,16 +34,13 @@ export class FeatureService {
   // }
 
   getAllPosts(page?: number, size?: number): Observable<any> {
-    // return this.httpClient.get(this.baseUrl.concat(this.apiUrlEndPoint+'/page'));
-    let params;
-    if(page && size){
-      params = new HttpParams()
-        .set('page', page.toString())
-        .set('size', size.toString());
+    let params = new HttpParams();
+    if (page !== undefined) {
+      params = params.set('page', page.toString());
     }
-    // const params = new HttpParams()
-    //   .set('page', page.toString())
-    //   .set('size', size.toString());
+    if (size !== undefined) {
+      params = params.set('size', size.toString());
+    }
     return this.httpClient.get(this.baseUrl.concat(this.apiUrlEndPoint), {params});
   }
 

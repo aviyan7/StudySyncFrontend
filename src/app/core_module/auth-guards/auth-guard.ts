@@ -10,23 +10,10 @@ export class AuthGuard implements CanActivate {
   constructor(private authService: AuthService, private router: Router) {}
 
   canActivate(): boolean {
-    // if (this.authService.isAuthenticated()) {
-    //   return true;
-    // } else {
-    //   this.router.navigate(['/login']);
-    //   return false;
-    // }
-    // const token = localStorage.getItem('token');
-    // const tokenExpired = this.isTokenExpired(token);
-    // if(tokenExpired){
-    //   this.router.navigate(['/login']);
-    //   return false;
-    // }
-    if(localStorage.getItem('token')){
-      console.log("token",localStorage.getItem('token'));
+    if (this.authService.isAuthenticated()) {
       return true;
     }
-    this.router.navigate(['/login']);
+    this.router.navigate(['/auth/login']);
     return false;
   }
 }
