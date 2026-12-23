@@ -16,6 +16,7 @@ import { PostComponent } from './post/post.component';
 // import {ImageCropperModule} from "ngx-image-cropper";
 import {CoreModule} from "../core_module/core.module";
 import { SubGroupComponent } from './sub-group/sub-group.component';
+import { StudyWorkspaceComponent } from './study-workspace/study-workspace.component';
 
 @NgModule({
   declarations: [
@@ -30,6 +31,7 @@ import { SubGroupComponent } from './sub-group/sub-group.component';
     CreateSubgroupComponent,
     PostComponent,
     SubGroupComponent,
+    StudyWorkspaceComponent,
   ],
   imports: [
     CommonModule,

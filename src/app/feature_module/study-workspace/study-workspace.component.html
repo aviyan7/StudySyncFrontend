@@ -1,0 +1,279 @@
+<main class="workspace-page">
+  <header class="workspace-hero">
+    <div class="hero-copy">
+      <span class="eyebrow"><i class="fa fa-graduation-cap"></i> YOUR STUDY SPACE</span>
+      <h1>Make time for what matters.</h1>
+      <p>Plan focused sessions, build good habits, and learn better together.</p>
+    </div>
+  </header>
+
+  <section class="summary-grid" aria-label="Focus time summary">
+    <article class="summary-card">
+      <span class="summary-icon today"><i class="fa fa-sun-o"></i></span>
+      <div><span class="summary-label">Focused today</span><strong>{{ formatMinutes(focusSummary.todayMinutes) }}</strong></div>
+    </article>
+    <article class="summary-card">
+      <span class="summary-icon week"><i class="fa fa-line-chart"></i></span>
+      <div><span class="summary-label">This week</span><strong>{{ formatMinutes(focusSummary.weekMinutes) }}</strong></div>
+    </article>
+    <article class="summary-card">
+      <span class="summary-icon total"><i class="fa fa-trophy"></i></span>
+      <div><span class="summary-label">All-time focus</span><strong>{{ formatMinutes(focusSummary.totalMinutes) }}</strong></div>
+    </article>
+  </section>
+
+  <nav class="workspace-tabs" aria-label="Study workspace sections">
+    <button type="button" [class.active]="activeTab === 'sessions'" (click)="setTab('sessions')">
+      <i class="fa fa-calendar"></i><span>Study sessions</span>
+    </button>
+    <button type="button" [class.active]="activeTab === 'focus'" (click)="setTab('focus')">
+      <i class="fa fa-clock-o"></i><span>Focus timer</span>
+    </button>
+    <button type="button" [class.active]="activeTab === 'resources'" (click)="setTab('resources')">
+      <i class="fa fa-bookmark-o"></i><span>Resource library</span>
+    </button>
+  </nav>
+
+  <section class="workspace-section" *ngIf="activeTab === 'sessions'">
+    <div class="section-heading">
+      <div>
+        <h2>Study sessions</h2>
+        <p>Bring your group together for a focused study block.</p>
+      </div>
+      <label class="filter-label">
+        <span class="sr-only">Filter sessions by group</span>
+        <select [(ngModel)]="selectedGroupId" (ngModelChange)="onGroupFilterChange()" aria-label="Filter sessions by group">
+          <option [ngValue]="undefined">All my groups</option>
+          <option *ngFor="let group of groups" [ngValue]="group.id">{{ group.name }}</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="workspace-columns">
+      <section class="panel create-panel">
+        <div class="panel-title">
+          <span class="panel-icon"><i class="fa fa-calendar-plus-o"></i></span>
+          <div><h3>Plan a session</h3><p>Invite your group to study together.</p></div>
+        </div>
+
+        <form (ngSubmit)="createStudySession()" class="workspace-form">
+          <label>
+            Session name <span class="required">*</span>
+            <input name="sessionTitle" [(ngModel)]="sessionTitle" maxlength="100" required placeholder="e.g. Biology exam review">
+          </label>
+          <label>
+            Study group <span class="required">*</span>
+            <select name="sessionGroupId" [(ngModel)]="sessionGroupId" required>
+              <option [ngValue]="undefined" disabled>Select a group</option>
+              <option *ngFor="let group of groups" [ngValue]="group.id">{{ group.name }}</option>
+            </select>
+          </label>
+          <div class="form-row">
+            <label>
+              Starts <span class="required">*</span>
+              <input name="sessionStartsAt" type="datetime-local" [(ngModel)]="sessionStartsAt" required>
+            </label>
+            <label>
+              Ends <span class="required">*</span>
+              <input name="sessionEndsAt" type="datetime-local" [(ngModel)]="sessionEndsAt" required>
+            </label>
+          </div>
+          <label>
+            Meeting link <span class="optional">(optional)</span>
+            <input name="sessionMeetingUrl" type="url" [(ngModel)]="sessionMeetingUrl" placeholder="https://...">
+          </label>
+          <label>
+            Group size <span class="optional">(optional)</span>
+            <input name="sessionCapacity" type="number" min="2" max="100" [(ngModel)]="sessionCapacity" placeholder="No limit">
+          </label>
+          <label>
+            Details <span class="optional">(optional)</span>
+            <textarea name="sessionDescription" [(ngModel)]="sessionDescription" maxlength="2000" rows="3" placeholder="What are you planning to cover?"></textarea>
+          </label>
+          <button class="primary-button full-button" type="submit" [disabled]="savingSession || !groups.length">
+            <i class="fa" [ngClass]="savingSession ? 'fa-spinner fa-spin' : 'fa-plus'"></i>
+            {{ savingSession ? 'Scheduling…' : 'Schedule session' }}
+          </button>
+          <p class="form-hint" *ngIf="!groups.length">Join or create a group before scheduling a session.</p>
+        </form>
+      </section>
+
+      <section class="panel list-panel">
+        <div class="panel-title list-title">
+          <div><h3>Upcoming sessions</h3><p>Sessions in your study groups.</p></div>
+          <span class="count-pill">{{ sessions.length }}</span>
+        </div>
+
+        <div class="loading-state" *ngIf="loading"><i class="fa fa-circle-o-notch fa-spin"></i> Loading sessions…</div>
+        <div class="empty-state" *ngIf="!loading && !sessions.length">
+          <span class="empty-icon"><i class="fa fa-calendar-o"></i></span>
+          <h4>No sessions yet</h4>
+          <p>Schedule a session and your group can join in.</p>
+        </div>
+
+        <article class="session-card" *ngFor="let session of sessions">
+          <div class="session-date">
+            <span>{{ session.startsAt | date:'MMM' }}</span>
+            <strong>{{ session.startsAt | date:'d' }}</strong>
+            <span>{{ session.startsAt | date:'EEE' }}</span>
+          </div>
+          <div class="session-details">
+            <div class="session-title-row">
+              <h4>{{ session.title }}</h4>
+              <span class="status-chip" *ngIf="session.joined">You're going</span>
+            </div>
+            <p class="session-meta">
+              <span><i class="fa fa-clock-o"></i> {{ session.startsAt | date:'shortTime' }}–{{ session.endsAt | date:'shortTime' }}</span>
+              <span><i class="fa fa-users"></i> {{ session.attendeeCount }}<ng-container *ngIf="session.capacity">/{{ session.capacity }}</ng-container></span>
+            </p>
+            <p class="session-description" *ngIf="session.description">{{ session.description }}</p>
+            <p class="session-byline">{{ session.groupName }} · Hosted by {{ session.organizerName }}</p>
+            <div class="session-actions">
+              <a *ngIf="session.meetingUrl" class="text-button" [href]="session.meetingUrl" target="_blank" rel="noopener noreferrer">
+                <i class="fa fa-video-camera"></i> Open meeting
+              </a>
+              <button *ngIf="session.joined" type="button" class="text-button" (click)="leaveSession(session)">Leave</button>
+              <button *ngIf="!session.joined" type="button" class="small-primary" (click)="joinSession(session)" [disabled]="session.capacity && session.attendeeCount >= session.capacity">Join session</button>
+              <button *ngIf="session.organizer" type="button" class="text-button danger" (click)="cancelSession(session)">Cancel</button>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </section>
+
+  <section class="workspace-section" *ngIf="activeTab === 'focus'">
+    <div class="section-heading">
+      <div><h2>Focus timer</h2><p>Give one subject your full attention. Your completed blocks are saved automatically.</p></div>
+    </div>
+    <div class="focus-layout">
+      <section class="panel timer-panel">
+        <div class="timer-orbit" [style.--progress]="progressPercent + '%'">
+          <div class="timer-face">
+            <span class="timer-caption">{{ timerRunning ? 'STAY IN THE FLOW' : timerPaused ? 'PAUSED' : 'READY WHEN YOU ARE' }}</span>
+            <strong aria-live="polite">{{ timerDisplay }}</strong>
+            <span class="timer-subject">{{ focusSubject || 'Choose a subject' }}</span>
+          </div>
+        </div>
+        <div class="timer-options">
+          <label>Block length
+            <select [(ngModel)]="focusMinutes" [disabled]="timerRunning || timerPaused" (ngModelChange)="updateFocusDuration()" aria-label="Focus block length">
+              <option [ngValue]="15">15 minutes</option>
+              <option [ngValue]="25">25 minutes</option>
+              <option [ngValue]="45">45 minutes</option>
+              <option [ngValue]="60">60 minutes</option>
+              <option [ngValue]="90">90 minutes</option>
+              <option [ngValue]="120">120 minutes</option>
+              <option [ngValue]="180">180 minutes</option>
+            </select>
+          </label>
+          <label>What are you studying?
+            <input [(ngModel)]="focusSubject" maxlength="100" placeholder="e.g. Organic chemistry" [disabled]="timerRunning">
+          </label>
+          <label>Session note <span class="optional">(optional)</span>
+            <input [(ngModel)]="focusNote" maxlength="500" placeholder="Chapter 4, practice problems…">
+          </label>
+          <div class="timer-controls">
+            <button type="button" class="primary-button" *ngIf="!timerRunning" (click)="startTimer()" [disabled]="timerSaving || pendingFocusLog">
+              <i class="fa fa-play"></i> {{ timerPaused ? 'Resume focus' : 'Start focus' }}
+            </button>
+            <button type="button" class="primary-button" *ngIf="timerRunning" (click)="pauseTimer()"><i class="fa fa-pause"></i> Pause</button>
+            <button type="button" class="secondary-button" *ngIf="timerRunning || timerPaused" (click)="finishTimerEarly()" [disabled]="timerSaving"><i class="fa fa-check"></i> Finish &amp; log</button>
+            <button type="button" class="secondary-button" (click)="resetTimer()" [disabled]="timerSaving"><i class="fa fa-refresh"></i> Reset</button>
+          </div>
+          <p class="timer-save-note" *ngIf="timerSaving"><i class="fa fa-circle-o-notch fa-spin"></i> Saving your focus block…</p>
+          <button type="button" class="text-button" *ngIf="pendingFocusLog && !timerSaving" (click)="retryFocusLog()">Retry saving focus block</button>
+        </div>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="panel-title"><div><h3>Recent focus blocks</h3><p>Small steps add up.</p></div></div>
+        <div class="focus-log" *ngFor="let log of focusLogs">
+          <span class="log-icon"><i class="fa fa-check"></i></span>
+          <div class="log-copy"><strong>{{ log.subject }}</strong><span>{{ log.completedAt | date:'medium' }}</span><small *ngIf="log.note">{{ log.note }}</small></div>
+          <b>{{ log.durationMinutes }}m</b>
+        </div>
+        <div class="empty-state compact" *ngIf="!focusLogs.length">
+          <span class="empty-icon"><i class="fa fa-hourglass-o"></i></span>
+          <h4>Your first focus block is waiting</h4>
+          <p>Start the timer to record your progress here.</p>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="workspace-section" *ngIf="activeTab === 'resources'">
+    <div class="section-heading resource-heading">
+      <div><h2>Resource library</h2><p>Useful links shared by your study groups, all in one place.</p></div>
+      <button type="button" class="secondary-button" (click)="toggleSavedOnly()">
+        <i class="fa" [ngClass]="showSavedOnly ? 'fa-bookmark' : 'fa-bookmark-o'"></i>
+        {{ showSavedOnly ? 'Show group resources' : 'My saved resources' }}
+      </button>
+    </div>
+
+    <div class="workspace-columns resources-columns">
+      <section class="panel create-panel">
+        <div class="panel-title">
+          <span class="panel-icon resource-icon"><i class="fa fa-share-alt"></i></span>
+          <div><h3>Share a resource</h3><p>Help your group find quality study material.</p></div>
+        </div>
+        <form (ngSubmit)="shareStudyResource()" class="workspace-form">
+          <label>Resource title <span class="required">*</span>
+            <input name="resourceTitle" [(ngModel)]="resourceTitle" maxlength="120" required placeholder="e.g. Calculus video series">
+          </label>
+          <label>Link <span class="required">*</span>
+            <input name="resourceUrl" [(ngModel)]="resourceUrl" type="url" required placeholder="https://example.com">
+          </label>
+          <label>Study group <span class="required">*</span>
+            <select name="resourceGroupId" [(ngModel)]="resourceGroupId" required>
+              <option [ngValue]="undefined" disabled>Select a group</option>
+              <option *ngFor="let group of groups" [ngValue]="group.id">{{ group.name }}</option>
+            </select>
+          </label>
+          <label>Resource type
+            <select name="resourceType" [(ngModel)]="resourceType">
+              <option value="ARTICLE">Article</option><option value="VIDEO">Video</option><option value="BOOK">Book</option><option value="NOTES">Notes</option><option value="OTHER">Other</option>
+            </select>
+          </label>
+          <label>Why is it useful? <span class="optional">(optional)</span>
+            <textarea name="resourceDescription" [(ngModel)]="resourceDescription" maxlength="1000" rows="3" placeholder="Add context for your group…"></textarea>
+          </label>
+          <button class="primary-button full-button" type="submit" [disabled]="sharingResource || !groups.length">
+            <i class="fa" [ngClass]="sharingResource ? 'fa-spinner fa-spin' : 'fa-share'"></i>
+            {{ sharingResource ? 'Sharing…' : 'Share resource' }}
+          </button>
+        </form>
+      </section>
+
+      <section class="panel list-panel">
+        <div class="panel-title list-title">
+          <div><h3>{{ showSavedOnly ? 'Saved for later' : 'Shared with your groups' }}</h3><p>{{ showSavedOnly ? 'Your personal reading list.' : 'Find something useful to learn from.' }}</p></div>
+          <label class="filter-label" *ngIf="!showSavedOnly && groups.length">
+            <span class="sr-only">Filter resources by group</span>
+            <select [(ngModel)]="selectedGroupId" (ngModelChange)="onGroupFilterChange()" aria-label="Filter resources by group">
+              <option [ngValue]="undefined">All my groups</option>
+              <option *ngFor="let group of groups" [ngValue]="group.id">{{ group.name }}</option>
+            </select>
+          </label>
+        </div>
+        <article class="resource-card" *ngFor="let resource of resources">
+          <div class="resource-type-icon"><i class="fa" [ngClass]="resource.type === 'VIDEO' ? 'fa-play-circle' : resource.type === 'BOOK' ? 'fa-book' : resource.type === 'NOTES' ? 'fa-file-text-o' : 'fa-link'"></i></div>
+          <div class="resource-copy">
+            <div class="resource-label-row"><span class="type-label">{{ resource.type | titlecase }}</span><span class="resource-group">{{ resource.groupName }}</span></div>
+            <h4><a [href]="resource.url" target="_blank" rel="noopener noreferrer">{{ resource.title }} <i class="fa fa-external-link"></i></a></h4>
+            <p *ngIf="resource.description">{{ resource.description }}</p>
+            <span class="resource-byline">Shared by {{ resource.sharedBy }} · {{ resource.sharedAt | date:'mediumDate' }}</span>
+          </div>
+          <button type="button" class="save-button" [class.saved]="resource.saved" (click)="toggleSaved(resource)" [attr.aria-label]="resource.saved ? 'Remove saved resource' : 'Save resource'">
+            <i class="fa" [ngClass]="resource.saved ? 'fa-bookmark' : 'fa-bookmark-o'"></i>
+          </button>
+        </article>
+        <div class="empty-state" *ngIf="!resources.length">
+          <span class="empty-icon"><i class="fa fa-book"></i></span>
+          <h4>{{ showSavedOnly ? 'Nothing saved yet' : 'No resources shared yet' }}</h4>
+          <p>{{ showSavedOnly ? 'Save helpful links and they will be ready here.' : 'Share the first helpful link with your group.' }}</p>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>

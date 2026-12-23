@@ -7,6 +7,7 @@ import {CreateSubgroupComponent} from "./create-subgroup/create-subgroup.compone
 import {AuthGuard} from "../core_module/auth-guards/auth-guard";
 import {UserProfileComponent} from "./user-profile/user-profile.component";
 import {SubGroupComponent} from "./sub-group/sub-group.component";
+import {StudyWorkspaceComponent} from "./study-workspace/study-workspace.component";
 
 const routes: Routes = [
   {
@@ -16,6 +17,7 @@ const routes: Routes = [
       {path: 'create-new-post', component: CreatePostComponent, data: {title: 'Post Your Idea'}, canActivate: [AuthGuard]},
       {path: 'create-new-subGroup', component: CreateSubgroupComponent, data: {title: 'Create New Group'}, canActivate: [AuthGuard]},
       {path: 'group', component: SubGroupComponent, data: {title: 'Group'}, canActivate: [AuthGuard]},
+      {path: 'study-workspace', component: StudyWorkspaceComponent, data: {title: 'Study Workspace'}, canActivate: [AuthGuard]},
       {path: 'user-profile', component: UserProfileComponent, data: {title: 'User Profile'}, canActivate: [AuthGuard]}
     ]
   }
